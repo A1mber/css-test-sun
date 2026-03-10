@@ -1,0 +1,396 @@
+/* ========== Reset & Base ========== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #101010;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== 外部容器 736×407 ========== */
+.container {
+  width: 736px;
+  height: 407px;
+  background: #101010;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+}
+
+/* ========== 左侧边栏 80×407 ========== */
+.sidebar {
+  width: 80px;
+  height: 407px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+
+/* ========== 主内容区域 ========== */
+.main {
+  flex: 1;
+  position: relative;
+  width: 596px;
+}
+
+/* ========== 顶部导航栏 596×64 ========== */
+.title-bar {
+  width: 596px;
+  height: 64px;
+  position: relative;
+}
+
+/* "Title" 文字: left:104-80=24, top:21 */
+.title-text {
+  position: absolute;
+  left: 24px;
+  top: 21px;
+  font-family: "PingFang SC", sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 30px;
+  letter-spacing: 1px;
+  color: #FFFFFF;
+}
+
+/* 分割线: width:572, top:64, left:24 */
+.title-divider {
+  position: absolute;
+  top: 64px;
+  left: 24px;
+  width: 572px;
+  height: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ========== Tab 栏 ========== */
+.tabs {
+  position: absolute;
+  top: 80px;
+  left: 24px;
+  width: 169px;
+  height: 40px;
+  display: flex;
+  gap: 3px;
+}
+
+/* 每个 Tab frame: 83×40, padding:10px 12px, border-radius:6px */
+.tab {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 10px 12px;
+  gap: 6px;
+  width: 83px;
+  height: 40px;
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+}
+
+.tab--inactive {
+  backdrop-filter: blur(13.59px);
+}
+
+.tab-text {
+  height: 20px;
+  font-family: "PingFang SC", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tab--active .tab-text {
+  color: #FFFFFF;
+}
+
+.tab--inactive .tab-text {
+  color: #969696;
+}
+
+.tab-underline {
+  position: absolute;
+  bottom: 4.5px;
+  left: 8px;
+  width: 70px;
+  height: 0;
+  border-bottom: 1px solid #FFFFFF;
+}
+
+/* ========== 表格卡片 ========== */
+.table-card {
+  position: absolute;
+  top: 136px;
+  left: 24px;
+  width: 572px;
+  height: 211px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.4);
+  outline: 1px solid rgba(67, 67, 67, 0.5);
+  overflow: hidden;
+}
+
+/* ========== 表格 ========== */
+.table-card table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.table-card thead tr {
+  height: 48px;
+}
+
+.table-card tbody tr {
+  height: 41px;
+}
+
+.table-card tbody tr:last-child {
+  height: 40px;
+}
+
+.col-name { width: 120px; }
+.col-type { width: 210px; }
+/* .col-contact: auto 填充剩余空间 */
+
+/* ========== 表头/数据单元格通用 ========== */
+.table-card th,
+.table-card td {
+  font-family: "PingFang SC", sans-serif;
+  font-weight: 400;
+  letter-spacing: 2px;
+  vertical-align: middle;
+  border-right: 0.5px solid #434343;
+  border-bottom: 0.5px solid #434343;
+}
+
+.table-card th:last-child,
+.table-card td:last-child {
+  border-right: none;
+}
+
+.table-card tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ========== 表头 ========== */
+.table-card th {
+  height: 48px;
+  font-size: 14px;
+  line-height: 16px;
+  color: #969696;
+}
+
+/* ========== 数据单元格 ========== */
+.table-card td {
+  font-size: 14px;
+  line-height: 16px;
+  color: #FFFFFF;
+}
+
+.cell-name {
+  text-align: left;
+  padding-left: 20px;
+}
+
+.table-card td.cell-name {
+  font-size: 12px;
+}
+
+.cell-type,
+.cell-contact {
+  text-align: center;
+}
+
+/* ========== 表头筛选按钮 ========== */
+.th-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.filter-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.icon-filter {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.filter-btn.is-active .icon-filter {
+  filter: brightness(0) invert(1);
+}
+
+/* ========== 筛选弹窗 ========== */
+.filter-dropdown {
+  display: none;
+  position: absolute;
+  z-index: 100;
+  width: 216px;
+  height: 186px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.4);
+  outline: 1px solid rgba(67, 67, 67, 0.5);
+  backdrop-filter: blur(24px);
+  padding: 8px;
+}
+
+.filter-dropdown.is-open {
+  display: block;
+}
+
+#dropdown-type {
+  top: 188px;
+  left: 141px;
+}
+
+#dropdown-contact {
+  top: 188px;
+  left: 367px;
+}
+
+/* ========== 搜索框 ========== */
+.search-box {
+  width: 200px;
+  height: 32px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 0.5px solid #434343;
+  backdrop-filter: blur(27.18px);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 8px;
+}
+
+.icon-search {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.search-input {
+  background: none;
+  border: none;
+  outline: none;
+  font-family: "PingFang SC", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 2px;
+  color: #FFFFFF;
+  width: 100%;
+}
+
+.search-input::placeholder {
+  color: #969696;
+}
+
+/* ========== 筛选列表 ========== */
+.filter-list {
+  margin-top: 8px;
+  max-height: 132px;
+  overflow-y: auto;
+}
+
+.filter-item {
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.filter-item label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  width: 100%;
+  padding: 0 0 0 8px;
+}
+
+/* ========== 自定义 Checkbox ========== */
+.checkbox-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.checkbox-wrap input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 13.5px;
+  height: 13.5px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+}
+
+.checkbox-wrap input[type="checkbox"]:checked {
+  background: #1677ff;
+}
+
+.checkbox-wrap input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 4px;
+  width: 4px;
+  height: 7px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+/* 选项文字: 12px, letter-spacing:2px, #FFFFFF */
+.filter-label {
+  font-family: "PingFang SC", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 2px;
+  color: #FFFFFF;
+}
+
+/* ========== Scrollbar ========== */
+.filter-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.filter-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.filter-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}

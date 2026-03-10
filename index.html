@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 左侧黑色窄边栏 80px -->
+    <div class="sidebar"></div>
+
+    <!-- 主内容区域 596px -->
+    <div class="main">
+      <!-- 顶部导航栏 596×64 -->
+      <div class="title-bar">
+        <span class="title-text">Title</span>
+      </div>
+      <!-- 分割线 width:572 at top:64 -->
+      <div class="title-divider"></div>
+
+      <!-- Tab 栏 at top:80 left:24 -->
+      <div class="tabs">
+        <div class="tab tab--active">
+          <span class="tab-text">订单统计</span>
+          <div class="tab-underline"></div>
+        </div>
+        <div class="tab tab--inactive">
+          <span class="tab-text">订单列表</span>
+        </div>
+      </div>
+
+      <!-- 表格卡片 572×211 at top:136 left:24 -->
+      <div class="table-card">
+        <table>
+          <colgroup>
+            <col class="col-name">
+            <col class="col-type">
+            <col class="col-contact">
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="cell-name">名称</th>
+              <th class="cell-type">
+                <span class="th-content">
+                  类型
+                  <button class="filter-btn" data-column="type">
+                    <img src="assets/icon_filter@2x.png" alt="filter" class="icon-filter">
+                  </button>
+                </span>
+              </th>
+              <th class="cell-contact">
+                <span class="th-content">
+                  联系方式
+                  <button class="filter-btn" data-column="contact">
+                    <img src="assets/icon_filter@2x.png" alt="filter" class="icon-filter">
+                  </button>
+                </span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-name">整数001</td>
+              <td class="cell-type">AAAA</td>
+              <td class="cell-contact">10887388928</td>
+            </tr>
+            <tr>
+              <td class="cell-name">整数002</td>
+              <td class="cell-type">BBBB</td>
+              <td class="cell-contact">10887388928</td>
+            </tr>
+            <tr>
+              <td class="cell-name">整数003</td>
+              <td class="cell-type">CCCC</td>
+              <td class="cell-contact">10887388928</td>
+            </tr>
+            <tr>
+              <td class="cell-name">整数004</td>
+              <td class="cell-type">DDDD</td>
+              <td class="cell-contact">10887388928</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 筛选弹窗 (类型列) - 定位相对于 .main -->
+      <div class="filter-dropdown" id="dropdown-type">
+        <div class="search-box">
+          <img src="assets/icon_search@2x.png" alt="search" class="icon-search">
+          <input type="text" class="search-input" placeholder="搜索">
+        </div>
+        <div class="filter-list">
+          <div class="filter-item">
+            <label>
+              <span class="checkbox-wrap"><input type="checkbox" value="AAAA"></span>
+              <span class="filter-label">AAAA</span>
+            </label>
+          </div>
+          <div class="filter-item">
+            <label>
+              <span class="checkbox-wrap"><input type="checkbox" value="BBBB"></span>
+              <span class="filter-label">BBBB</span>
+            </label>
+          </div>
+          <div class="filter-item">
+            <label>
+              <span class="checkbox-wrap"><input type="checkbox" value="CCCC"></span>
+              <span class="filter-label">CCCC</span>
+            </label>
+          </div>
+          <div class="filter-item">
+            <label>
+              <span class="checkbox-wrap"><input type="checkbox" value="DDDD"></span>
+              <span class="filter-label">DDDD</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 筛选弹窗 (联系方式列) -->
+      <div class="filter-dropdown" id="dropdown-contact">
+        <div class="search-box">
+          <img src="assets/icon_search@2x.png" alt="search" class="icon-search">
+          <input type="text" class="search-input" placeholder="搜索">
+        </div>
+        <div class="filter-list">
+          <div class="filter-item">
+            <label>
+              <span class="checkbox-wrap"><input type="checkbox" value="10887388928"></span>
+              <span class="filter-label">10887388928</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
